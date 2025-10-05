@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://cc7qh6lghida0"]
+
+[ext_resource type="Texture2D" uid="uid://1t5y4ld6kwvt" path="res://assets/Sprite Pack 2/Sprite Pack 2/2 - Mr. Mochi/Idle (32 x 32).png" id="1_j5aef"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ovrsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puuug"]
+atlas = ExtResource("1_j5aef")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isrs6"]
+atlas = ExtResource("1_j5aef")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5aef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puuug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isrs6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Cena_05-Movimento de camera" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+format = 2
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(323, 95)
+
+[node name="colisao" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_ovrsl")
+
+[node name="anima" type="AnimatedSprite2D" parent="CharacterBody2D"]
+position = Vector2(1, -8)
+sprite_frames = SubResource("SpriteFrames_j5aef")
+animation = &"idle"
+autoplay = "idle"

@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://bpg3kqx6r40rn"]
+
+[ext_resource type="Script" uid="uid://pordde06pafr" path="res://levels/personagem.gd" id="1_qxm84"]
+[ext_resource type="Texture2D" uid="uid://pfbgmmiuahes" path="res://assets/Sprite Pack 2/Sprite Pack 2/1 - Onion Lad/Idle (32 x 32).png" id="2_dsukf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxm84"]
+size = Vector2(9, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00fqj"]
+atlas = ExtResource("2_dsukf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_om8qx"]
+atlas = ExtResource("2_dsukf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_viv1y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00fqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_om8qx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Personagem" type="CharacterBody2D"]
+script = ExtResource("1_qxm84")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -7)
+shape = SubResource("RectangleShape2D_qxm84")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_viv1y")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.404881
+
+[node name="camera" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+limit_smoothed = true
+position_smoothing_enabled = true

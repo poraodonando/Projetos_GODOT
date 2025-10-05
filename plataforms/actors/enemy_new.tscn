@@ -1,0 +1,223 @@
+[gd_scene load_steps=14 format=3 uid="uid://bwcq1d80eu3ca"]
+
+[ext_resource type="Script" uid="uid://v7ykwj2jwmy6" path="res://scripts/enemy.gd" id="1_im2dy"]
+[ext_resource type="Texture2D" uid="uid://d342dd8mtlcde" path="res://assets/Sprite Pack 2/Sprite Pack 2/4 - Robo Pumpkin/Walking (16 x 16).png" id="2_qgfom"]
+[ext_resource type="Texture2D" uid="uid://btndrkfhbw65y" path="res://assets/pumpkin_new/pumpkin_new/Hurt (16 x 16).png" id="3_im2dy"]
+[ext_resource type="Texture2D" uid="uid://db7utt3ur5i5q" path="res://assets/pumpkin_new/pumpkin_new/Walking (16 x 16).png" id="3_qgfom"]
+[ext_resource type="Texture2D" uid="uid://fk0custr6t55" path="res://assets/pumpkin_new/pumpkin_new/Standing (16 x 16).png" id="4_qgfom"]
+[ext_resource type="PackedScene" uid="uid://caou35sxamc3" path="res://prefabs/hitbox.tscn" id="6_js4tq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_js4tq"]
+radius = 3.0
+height = 12.0
+
+[sub_resource type="Animation" id="Animation_34jws"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_qgfom")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u1dkd"]
+resource_name = "hurt"
+length = 0.1
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_im2dy")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dpeei"]
+resource_name = "stand"
+length = 0.1
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_qgfom")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8yred"]
+resource_name = "walk"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_qgfom")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("sprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dpeei"]
+_data = {
+&"RESET": SubResource("Animation_34jws"),
+&"hurt": SubResource("Animation_u1dkd"),
+&"stand": SubResource("Animation_dpeei"),
+&"walk": SubResource("Animation_8yred")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6at0t"]
+size = Vector2(10, 2)
+
+[node name="enemy" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_im2dy")
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(1, -8)
+texture = ExtResource("2_qgfom")
+hframes = 2
+
+[node name="colisor" type="CollisionShape2D" parent="."]
+position = Vector2(1, -6)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_js4tq")
+debug_color = Color(0.0755849, 0.597182, 0.702907, 0.42)
+
+[node name="animation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dpeei")
+}
+autoplay = "walk"
+speed_scale = 0.5
+
+[node name="wall_detector" type="RayCast2D" parent="."]
+position = Vector2(0, -6)
+target_position = Vector2(-6, 0)
+collision_mask = 6
+collide_with_areas = true
+
+[node name="hitbox" parent="." instance=ExtResource("6_js4tq")]
+
+[node name="colission" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(1, -11)
+shape = SubResource("RectangleShape2D_6at0t")
+debug_color = Color(0.952941, 0, 0, 0.419608)
+
+[connection signal="animation_finished" from="animation" to="." method="_on_animation_animation_finished"]

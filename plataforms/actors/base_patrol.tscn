@@ -1,0 +1,138 @@
+[gd_scene load_steps=15 format=3 uid="uid://c68lp4psu5w52"]
+
+[ext_resource type="Script" uid="uid://bfy8npk4i3idu" path="res://scripts/rocket_cherry.gd" id="1_172ag"]
+[ext_resource type="Texture2D" uid="uid://db32n8bingsok" path="res://assets/Sprite Pack 2/Sprite Pack 2/7 - Rocket Cherry/Flying (16 x 32).png" id="1_kxv7g"]
+[ext_resource type="Texture2D" uid="uid://barptvddxuj0" path="res://assets/Sprite Pack 2/Sprite Pack 2/7 - Rocket Cherry/Hurt (16 x 32).png" id="2_172ag"]
+[ext_resource type="PackedScene" uid="uid://caou35sxamc3" path="res://prefabs/hitbox.tscn" id="3_lsbg7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0xqj"]
+atlas = ExtResource("1_kxv7g")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4giag"]
+atlas = ExtResource("1_kxv7g")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psntt"]
+atlas = ExtResource("2_172ag")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irtl7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0xqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4giag")
+}],
+"loop": true,
+"name": &"flying",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psntt")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y10go"]
+size = Vector2(69.8488, 7.13112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcd0y"]
+size = Vector2(2.5, 14)
+
+[sub_resource type="Curve2D" id="Curve2D_fajwe"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -101)
+}
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_172ag"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_kxv7g"]
+resource_name = "patrol"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_172ag"]
+_data = {
+&"RESET": SubResource("Animation_172ag"),
+&"patrol": SubResource("Animation_kxv7g")
+}
+
+[node name="base_patrol" type="Node2D"]
+
+[node name="rocket_cherry" type="CharacterBody2D" parent="."]
+rotation = -1.5708
+collision_layer = 4
+script = ExtResource("1_172ag")
+
+[node name="anim" type="AnimatedSprite2D" parent="rocket_cherry"]
+position = Vector2(12, 9.53674e-07)
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_irtl7")
+animation = &"hurt"
+autoplay = "flying"
+
+[node name="collision" type="CollisionShape2D" parent="rocket_cherry"]
+position = Vector2(0.486531, -0.0252958)
+rotation = 1.5708
+scale = Vector2(0.2, 1.25806)
+shape = SubResource("RectangleShape2D_y10go")
+
+[node name="hitbox" parent="rocket_cherry" instance=ExtResource("3_lsbg7")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rocket_cherry/hitbox"]
+position = Vector2(6.25, 5.11615e-07)
+shape = SubResource("RectangleShape2D_kcd0y")
+debug_color = Color(0.921569, 0, 0.00392157, 0.419608)
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_fajwe")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+rotation = -1.5708
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D"]
+remote_path = NodePath("../../../rocket_cherry")
+
+[node name="spanw_enemy" type="Marker2D" parent="."]
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_172ag")
+}
+autoplay = "patrol"
+speed_scale = 0.367
+
+[connection signal="animation_finished" from="rocket_cherry/anim" to="rocket_cherry" method="_on_anim_animation_finished"]
+[connection signal="body_entered" from="rocket_cherry/hitbox" to="rocket_cherry" method="_on_hitbox_body_entered"]
