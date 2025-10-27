@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=3 uid="uid://c68lp4psu5w52"]
 
-[ext_resource type="Script" uid="uid://bfy8npk4i3idu" path="res://scripts/rocket_cherry.gd" id="1_172ag"]
+[ext_resource type="Script" uid="uid://bfy8npk4i3idu" path="res://scripts/base_patrol.gd" id="1_172ag"]
 [ext_resource type="Texture2D" uid="uid://db32n8bingsok" path="res://assets/Sprite Pack 2/Sprite Pack 2/7 - Rocket Cherry/Flying (16 x 32).png" id="1_kxv7g"]
 [ext_resource type="Texture2D" uid="uid://barptvddxuj0" path="res://assets/Sprite Pack 2/Sprite Pack 2/7 - Rocket Cherry/Hurt (16 x 32).png" id="2_172ag"]
 [ext_resource type="PackedScene" uid="uid://caou35sxamc3" path="res://prefabs/hitbox.tscn" id="3_lsbg7"]

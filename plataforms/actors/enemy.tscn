@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://kt7wnuyexb6x"]
 
-[ext_resource type="Script" uid="uid://brxkfmk214k26" path="res://scripts/enemy.gd" id="1_34jws"]
 [ext_resource type="Texture2D" uid="uid://d342dd8mtlcde" path="res://assets/Sprite Pack 2/Sprite Pack 2/4 - Robo Pumpkin/Walking (16 x 16).png" id="1_ho334"]
+[ext_resource type="Script" uid="uid://nk1vi8g7cd1n" path="res://scripts/ground_enemy.gd" id="1_u1dkd"]
 [ext_resource type="Texture2D" uid="uid://bpaw5aeftlxs6" path="res://assets/Sprite Pack 2/Sprite Pack 2/4 - Robo Pumpkin/Hurt (16 x 16).png" id="2_c6xed"]
 [ext_resource type="Texture2D" uid="uid://cde4lu6p1le86" path="res://assets/Sprite Pack 2/Sprite Pack 2/4 - Robo Pumpkin/Standing (16 x 16).png" id="4_u1dkd"]
 [ext_resource type="PackedScene" uid="uid://bb7kyifs68kbt" path="res://prefabs/Spike_area.tscn" id="5_u1dkd"]
@@ -183,7 +183,7 @@ _data = {
 [node name="enemy" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("1_34jws")
+script = ExtResource("1_u1dkd")
 
 [node name="texture" type="Sprite2D" parent="."]
 position = Vector2(0, -8)

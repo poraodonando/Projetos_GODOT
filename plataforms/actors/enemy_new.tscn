@@ -1,6 +1,6 @@
 [gd_scene load_steps=14 format=3 uid="uid://bwcq1d80eu3ca"]
 
-[ext_resource type="Script" uid="uid://v7ykwj2jwmy6" path="res://scripts/enemy.gd" id="1_im2dy"]
+[ext_resource type="Script" uid="uid://nk1vi8g7cd1n" path="res://scripts/ground_enemy.gd" id="1_js4tq"]
 [ext_resource type="Texture2D" uid="uid://d342dd8mtlcde" path="res://assets/Sprite Pack 2/Sprite Pack 2/4 - Robo Pumpkin/Walking (16 x 16).png" id="2_qgfom"]
 [ext_resource type="Texture2D" uid="uid://btndrkfhbw65y" path="res://assets/pumpkin_new/pumpkin_new/Hurt (16 x 16).png" id="3_im2dy"]
 [ext_resource type="Texture2D" uid="uid://db7utt3ur5i5q" path="res://assets/pumpkin_new/pumpkin_new/Walking (16 x 16).png" id="3_qgfom"]
@@ -182,12 +182,12 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6at0t"]
-size = Vector2(10, 2)
+size = Vector2(10, 4)
 
 [node name="enemy" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
 collision_mask = 2
-script = ExtResource("1_im2dy")
+script = ExtResource("1_js4tq")
 
 [node name="sprite" type="Sprite2D" parent="."]
 position = Vector2(1, -8)
@@ -216,7 +216,7 @@ collide_with_areas = true
 [node name="hitbox" parent="." instance=ExtResource("6_js4tq")]
 
 [node name="colission" type="CollisionShape2D" parent="hitbox"]
-position = Vector2(1, -11)
+position = Vector2(1, -12)
 shape = SubResource("RectangleShape2D_6at0t")
 debug_color = Color(0.952941, 0, 0, 0.419608)
 
