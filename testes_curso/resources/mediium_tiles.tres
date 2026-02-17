@@ -1,0 +1,86 @@
+[gd_resource type="TileSet" load_steps=13 format=3 uid="uid://c6l5popgd6ppn"]
+
+[ext_resource type="Texture2D" uid="uid://bk4o0pakt3i0e" path="res://assets/tile/decoration/fence_1.png" id="1_1njqg"]
+[ext_resource type="Texture2D" uid="uid://oyahxduo6yth" path="res://assets/tile/decoration/fence_2.png" id="2_j0j3r"]
+[ext_resource type="Texture2D" uid="uid://blycr6u5i4ks" path="res://assets/tile/decoration/lamp.png" id="3_hfrrq"]
+[ext_resource type="Texture2D" uid="uid://bg3aokvqv0n8a" path="res://assets/tile/decoration/rock_1.png" id="4_cjrrd"]
+[ext_resource type="Texture2D" uid="uid://cow77warm2mvy" path="res://assets/tile/decoration/rock_2.png" id="5_qtxwj"]
+[ext_resource type="Texture2D" uid="uid://csj2tveiblccs" path="res://assets/tile/decoration/rock_3.png" id="6_ix06w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0d15i"]
+texture = ExtResource("1_1njqg")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n70du"]
+texture = ExtResource("2_j0j3r")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lajpk"]
+texture = ExtResource("3_hfrrq")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xkr21"]
+texture = ExtResource("4_cjrrd")
+texture_region_size = Vector2i(32, 32)
+0:1/0 = 0
+1:1/0 = 0
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d43qr"]
+texture = ExtResource("5_qtxwj")
+texture_region_size = Vector2i(32, 32)
+0:1/0 = 0
+1:1/0 = 0
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u8qjn"]
+texture = ExtResource("6_ix06w")
+texture_region_size = Vector2i(32, 32)
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_0d15i")
+sources/1 = SubResource("TileSetAtlasSource_n70du")
+sources/2 = SubResource("TileSetAtlasSource_lajpk")
+sources/3 = SubResource("TileSetAtlasSource_xkr21")
+sources/4 = SubResource("TileSetAtlasSource_d43qr")
+sources/5 = SubResource("TileSetAtlasSource_u8qjn")

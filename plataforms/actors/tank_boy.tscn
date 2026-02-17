@@ -1,0 +1,394 @@
+[gd_scene load_steps=36 format=3 uid="uid://drke1okm7jjoc"]
+
+[ext_resource type="Texture2D" uid="uid://38ptdmbaph4s" path="res://assets/Sprite Pack 2/Sprite Pack 2/8 - Comrade Cheese Puff/Tank_Movement (32 x 32).png" id="1_3bqm1"]
+[ext_resource type="Script" uid="uid://pis8hmm8h3kx" path="res://scripts/tank_boy.gd" id="1_y27qm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y27qm"]
+size = Vector2(27, 16)
+
+[sub_resource type="Animation" id="Animation_uayc4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("collision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("explosion:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dv3om"]
+resource_name = "death"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("collision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.315791),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.266667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"create_lose_boss"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("explosion:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.315791),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_y27qm"]
+resource_name = "enter_scene"
+length = 0.79
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.065414, 0.0987473, 0.13179, 0.165123, 0.197204, 0.230537, 0.26358, 0.296913, 0.328994, 0.362327, 0.397294, 0.430627, 0.46367, 0.497003, 0.531008, 0.564341, 0.597384, 0.630717, 0.660874, 0.694207, 0.72725, 0.760583),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_1lb8s"]
+resource_name = "hide_bomb"
+length = 0.45
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_thi07"]
+resource_name = "missil_atack"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_aglwd"]
+resource_name = "moving"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_vghx2"]
+resource_name = "show_revew"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 6, 5, 4, 3, 2]
+}
+
+[sub_resource type="Animation" id="Animation_osvcu"]
+resource_name = "vulnerable"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1lb8s"]
+_data = {
+&"RESET": SubResource("Animation_uayc4"),
+&"death": SubResource("Animation_dv3om"),
+&"enter_scene": SubResource("Animation_y27qm"),
+&"hide_bomb": SubResource("Animation_1lb8s"),
+&"missil_atack": SubResource("Animation_thi07"),
+&"moving": SubResource("Animation_aglwd"),
+&"show_revew": SubResource("Animation_vghx2"),
+&"vulnerable": SubResource("Animation_osvcu")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_osvcu"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y27qm"]
+animation = &"enter_scene"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aglwd"]
+animation = &"hide_bomb"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uayc4"]
+animation = &"missil_atack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1lb8s"]
+animation = &"moving"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vghx2"]
+animation = &"show_revew"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_thi07"]
+animation = &"vulnerable"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dv3om"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ussix"]
+advance_mode = 2
+advance_condition = &"can_move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_na3gr"]
+advance_mode = 2
+advance_condition = &"time_missil"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_at43i"]
+advance_mode = 2
+advance_condition = &"can_move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o8o1f"]
+advance_mode = 2
+advance_condition = &"time_bomb"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rvy0e"]
+advance_mode = 2
+advance_condition = &"is_vulnerable"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xj40h"]
+advance_mode = 2
+advance_condition = &"can_move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y27qm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_aglwd"]
+states/End/position = Vector2(940, 73.3333)
+states/Start/position = Vector2(24.5926, 81.6248)
+states/death/node = SubResource("AnimationNodeAnimation_osvcu")
+states/death/position = Vector2(809.333, 82.8889)
+states/enter_scene/node = SubResource("AnimationNodeAnimation_y27qm")
+states/enter_scene/position = Vector2(181.926, 82.4444)
+states/hide_bomb/node = SubResource("AnimationNodeAnimation_aglwd")
+states/hide_bomb/position = Vector2(668, 201.111)
+states/missil_atack/node = SubResource("AnimationNodeAnimation_uayc4")
+states/missil_atack/position = Vector2(490.963, 200.667)
+states/moving/node = SubResource("AnimationNodeAnimation_1lb8s")
+states/moving/position = Vector2(489.926, 81.6763)
+states/show_revew/node = SubResource("AnimationNodeAnimation_vghx2")
+states/show_revew/position = Vector2(343.259, 80.3868)
+states/vulnerable/node = SubResource("AnimationNodeAnimation_thi07")
+states/vulnerable/position = Vector2(667.556, 87.7741)
+transitions = ["enter_scene", "show_revew", SubResource("AnimationNodeStateMachineTransition_dv3om"), "show_revew", "moving", SubResource("AnimationNodeStateMachineTransition_ussix"), "moving", "missil_atack", SubResource("AnimationNodeStateMachineTransition_na3gr"), "missil_atack", "moving", SubResource("AnimationNodeStateMachineTransition_at43i"), "missil_atack", "hide_bomb", SubResource("AnimationNodeStateMachineTransition_o8o1f"), "hide_bomb", "vulnerable", SubResource("AnimationNodeStateMachineTransition_rvy0e"), "vulnerable", "moving", SubResource("AnimationNodeStateMachineTransition_xj40h"), "Start", "enter_scene", SubResource("AnimationNodeStateMachineTransition_y27qm")]
+graph_offset = Vector2(-135, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aglwd"]
+size = Vector2(11, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uayc4"]
+size = Vector2(108, 7)
+
+[sub_resource type="Gradient" id="Gradient_y27qm"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.870588, 0.0627451, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aglwd"]
+gradient = SubResource("Gradient_y27qm")
+
+[sub_resource type="Curve" id="Curve_uayc4"]
+_data = [Vector2(0.00852273, 0), 0.0, 0.0, 0, 0, Vector2(0.548295, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1lb8s"]
+curve = SubResource("Curve_uayc4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vghx2"]
+emission_shape = 1
+emission_sphere_radius = 30.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 30.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_1lb8s")
+color_ramp = SubResource("GradientTexture1D_aglwd")
+
+[node name="tank_boy" type="CharacterBody2D"]
+collision_layer = 128
+collision_mask = 3
+script = ExtResource("1_y27qm")
+
+[node name="sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("1_3bqm1")
+hframes = 12
+
+[node name="missil_point" type="Marker2D" parent="sprite"]
+unique_name_in_owner = true
+position = Vector2(-1, 6)
+
+[node name="bomb_point" type="Marker2D" parent="sprite"]
+unique_name_in_owner = true
+position = Vector2(-1, 0)
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -9)
+shape = SubResource("RectangleShape2D_y27qm")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1lb8s")
+}
+autoplay = "moving"
+
+[node name="anin_tree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_aglwd")
+anim_player = NodePath("../anim")
+parameters/conditions/can_move = true
+parameters/conditions/is_vulnerable = false
+parameters/conditions/time_bomb = true
+parameters/conditions/time_missil = false
+
+[node name="bomb_cooldown" type="Timer" parent="."]
+
+[node name="missil_cooldown" type="Timer" parent="."]
+wait_time = 2.5
+
+[node name="wall_detector" type="RayCast2D" parent="."]
+position = Vector2(0, -9)
+target_position = Vector2(-19, 0)
+collision_mask = 2
+
+[node name="hurt_box" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="collision" type="CollisionShape2D" parent="hurt_box"]
+position = Vector2(-2, -18)
+shape = SubResource("RectangleShape2D_aglwd")
+disabled = true
+debug_color = Color(1, 0.0784314, 0.219608, 1)
+
+[node name="player_detector" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="collision" type="CollisionShape2D" parent="player_detector"]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_uayc4")
+debug_color = Color(0.546184, 0.430725, 0.937315, 0.42)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-2, -9)
+
+[node name="explosion" type="GPUParticles2D" parent="."]
+position = Vector2(0, -7)
+emitting = false
+amount = 24
+lifetime = 1.34
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+fixed_fps = 36
+process_material = SubResource("ParticleProcessMaterial_vghx2")
+
+[connection signal="timeout" from="bomb_cooldown" to="." method="_on_bomb_cooldown_timeout"]
+[connection signal="timeout" from="missil_cooldown" to="." method="_on_missil_cooldown_timeout"]
+[connection signal="body_entered" from="hurt_box" to="." method="_on_hurt_box_body_entered"]
+[connection signal="body_entered" from="player_detector" to="." method="_on_player_detector_body_entered"]

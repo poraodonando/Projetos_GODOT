@@ -9,6 +9,8 @@ const coin_instance = preload("res://prefabs/coin_rigid.tscn")
 @export var pieces : PackedStringArray
 @export var hitpoints := 3
 
+@onready var hit_block_sfx: AudioStreamPlayer = $hit_block_sfx
+
 var impulse := 200
 
 func  break_sprite():

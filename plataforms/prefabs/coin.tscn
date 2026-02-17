@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3 uid="uid://cjk0rvaicqegd"]
+[gd_scene load_steps=15 format=3 uid="uid://cjk0rvaicqegd"]
 
 [ext_resource type="Texture2D" uid="uid://cbn3otc5wcq8w" path="res://assets/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="1_8bk7x"]
 [ext_resource type="Script" uid="uid://dor272eu7nb5q" path="res://scripts/coins.gd" id="1_h1t07"]
 [ext_resource type="Texture2D" uid="uid://b8i281lbn4xyh" path="res://assets/Mini FX, Items & UI/Mini FX, Items & UI/Effects/Yellow_Sparkle (16 x 16).png" id="2_ab8qe"]
+[ext_resource type="AudioStream" uid="uid://bq7p3f66qepkn" path="res://sounds/coin.wav" id="4_1we67"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jw04l"]
 atlas = ExtResource("2_ab8qe")
@@ -82,13 +83,15 @@ script = ExtResource("1_h1t07")
 
 [node name="anima" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_jw04l")
-animation = &"colect"
+animation = &"idle_coin"
 autoplay = "idle_coin"
-frame = 3
-frame_progress = 1.0
 
 [node name="collision" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_53380")
+
+[node name="coin_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_1we67")
+volume_db = -15.471
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_finished" from="anima" to="." method="_on_anima_animation_finished"]

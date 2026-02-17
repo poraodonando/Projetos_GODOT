@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://rd1llc4edc3r"]
+
+[node name="mask_modulate" type="CanvasModulate"]
+color = Color(0.185981, 0.185981, 0.185981, 1)

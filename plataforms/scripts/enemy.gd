@@ -8,8 +8,15 @@ var direction := -1;
 var wall_detector 
 var texture
 
+@export var enemy_score := 200;
+
 
 @onready var anim: AnimatedSprite2D = $anim as AnimatedSprite2D
+
+var can_spanw = false
+var spanw_instance : PackedScene = null
+var spanw_instance_position
+
 
 
 
@@ -30,6 +37,31 @@ func flip_direction():
 		direction *= -1
 		wall_detector.scale.x *= -1
 		
+
+##########     MATANDO O INIMIGO DO CHÃO    ############
+
+func kill_ground_enemy(anim_name: StringName) -> void:
+	
+	kill_and_score()
+
+
+##########     MATANDO O INIMIGO DO AR    ############
+func kill_air_enemy() -> void:
+	
+	kill_and_score()
+		
+		
+	
+	pass
+	
+############## FUNÇÃO PARA MATAR E AUMENTAR O SCORE
+
+func kill_and_score():
+	#Globals.score += enemy_score
+	queue_free()
+	if can_spanw:
+		spanw_new_enemy()
+
 		################ O FLIP NAO ESTÁ FUNCIONANDO!!!!
 #	if direction == 1:
 #		texture.flip_h = true
@@ -37,8 +69,13 @@ func flip_direction():
 #		texture.flip_h = false
 	
 	
-	
-	
+func spanw_new_enemy():
+	var instance_scene = spanw_instance.instantiate()
+	get_tree().root.add_child(instance_scene)
+	instance_scene.global_position = spanw_instance_position.global_position
+	pass
+		
+
 func _on_anim_animation_finished(anin_name: StringName) -> void:
 	
 	

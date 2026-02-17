@@ -1,10 +1,11 @@
-[gd_scene load_steps=18 format=3 uid="uid://cea3lp1tks3rp"]
+[gd_scene load_steps=19 format=3 uid="uid://cea3lp1tks3rp"]
 
 [ext_resource type="Script" uid="uid://cif0s668twqbl" path="res://scripts/player.gd" id="1_mvpqy"]
 [ext_resource type="Texture2D" uid="uid://cjkt2lc3plv6k" path="res://assets/Sprite Pack 2/Sprite Pack 2/2 - Mr. Mochi/Idle (32 x 32).png" id="2_1yqc4"]
 [ext_resource type="Texture2D" uid="uid://dxj4676bhyjiy" path="res://assets/Sprite Pack 2/Sprite Pack 2/2 - Mr. Mochi/Hurt (32 x 32).png" id="2_kjkj0"]
 [ext_resource type="Texture2D" uid="uid://drsceuy4vxjc" path="res://assets/Sprite Pack 2/Sprite Pack 2/2 - Mr. Mochi/Jumping (32 x 32).png" id="3_esgq3"]
 [ext_resource type="Texture2D" uid="uid://jlg413ls8pbs" path="res://assets/Sprite Pack 2/Sprite Pack 2/2 - Mr. Mochi/Running (32 x 32).png" id="4_kjkj0"]
+[ext_resource type="AudioStream" uid="uid://weofexmhb8bh" path="res://sounds/jump.wav" id="6_tue77"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkwqa"]
 atlas = ExtResource("2_kjkj0")
@@ -89,7 +90,7 @@ animations = [{
 size = Vector2(11, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_esgq3"]
-size = Vector2(14, 13)
+size = Vector2(14, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjkj0"]
 size = Vector2(12, 3.5)
@@ -121,25 +122,29 @@ debug_color = Color(0.192157, 0, 1, 0.419608)
 [node name="anim2" type="AnimationPlayer" parent="."]
 
 [node name="hurtbox" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 4
+rotation = -0.523598
+collision_layer = 32
+collision_mask = 132
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
-position = Vector2(0, -1.5)
+position = Vector2(0, -1)
+rotation = 0.523599
 shape = SubResource("RectangleShape2D_esgq3")
 debug_color = Color(0.983613, 0, 0.351391, 0.42)
 
 [node name="remote" type="RemoteTransform2D" parent="."]
 
 [node name="ray_dir" type="RayCast2D" parent="."]
-position = Vector2(4, 3)
+position = Vector2(6, -1)
 target_position = Vector2(7, 0)
 collision_mask = 4
+hit_from_inside = true
 
 [node name="ray_esq" type="RayCast2D" parent="."]
-position = Vector2(-4, 3)
+position = Vector2(-7, -1)
 target_position = Vector2(-7, 0)
 collision_mask = 4
+hit_from_inside = true
 
 [node name="head_collider" type="Area2D" parent="."]
 collision_layer = 0
@@ -148,6 +153,10 @@ collision_mask = 64
 [node name="head_collision" type="CollisionShape2D" parent="head_collider"]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_kjkj0")
+
+[node name="jump_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_tue77")
+volume_db = -31.308
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="body_entered" from="head_collider" to="." method="_on_head_collider_body_entered"]

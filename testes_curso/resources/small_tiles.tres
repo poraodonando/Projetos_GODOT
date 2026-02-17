@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://cu8dodsw5k4d"]
+
+[ext_resource type="Texture2D" uid="uid://cdn2k7q6x1on1" path="res://assets/tile/decoration/grass_1.png" id="1_wemy3"]
+[ext_resource type="Texture2D" uid="uid://cqfothrhlcutt" path="res://assets/tile/decoration/grass_2.png" id="2_erpp5"]
+[ext_resource type="Texture2D" uid="uid://dlgjktk32mdsy" path="res://assets/tile/decoration/grass_3.png" id="3_0rwg3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hk3up"]
+texture = ExtResource("1_wemy3")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_37ogf"]
+texture = ExtResource("2_erpp5")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6y8ar"]
+texture = ExtResource("3_0rwg3")
+0:0/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_hk3up")
+sources/1 = SubResource("TileSetAtlasSource_37ogf")
+sources/2 = SubResource("TileSetAtlasSource_6y8ar")
